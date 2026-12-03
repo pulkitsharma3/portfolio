@@ -1,0 +1,354 @@
+<title>Pulkit Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a Behance-style marketer portfolio, personal and plain
+   IDEA follow the reference: stacked pale-grey boards, classic serif display, maroon accent, hand-drawn sparkles
+   PICTURE the cover's "weekly readout" card cluster where the photo would sit, then UI-style cards beside each case
+   COLOUR white page, #f1f1f1 boards, near-black ink, maroon #9b2c2c, white cards
+   TYPE Libre Caslon Display / Text + Poppins
+   LAYOUT boards up to 1180px; inside, two columns that alternate sides; phone stacks text then card */
+:root{color-scheme:light dark;--page:light-dark(#ffffff,#121110);--bd:light-dark(#f1f1f1,#1d1b1a);--blk:light-dark(#d9d9d9,#2a2725);--card:light-dark(#ffffff,#262321);--ink:light-dark(#141414,#ece8e3);--soft:light-dark(#5c5c5c,#a8a29b);--rule:light-dark(#dcdcdc,#3a3633);--red:light-dark(#9b2c2c,#e07a6f);--dot:light-dark(#1a1a1a,#ece8e3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--page);color:var(--ink);font:16px/1.6 "Poppins",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.stack{padding-block:clamp(14px,2.5vw,32px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:clamp(14px,2vw,22px)}
+.bd{max-width:1180px;width:100%;margin:0 auto;background:var(--bd);padding:clamp(24px,4.5vw,60px);position:relative;overflow:hidden}
+.serif{font-family:"Libre Caslon Text",Georgia,serif}
+.red{color:var(--red)}
+.spark{position:absolute;width:64px;height:64px;stroke:var(--ink);fill:none;stroke-width:1.4;opacity:.75}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);border-radius:10px;padding:7px 16px;font-size:14px;font-weight:600;background:var(--card)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(72svh,560px);background-image:repeating-linear-gradient(135deg,transparent 0 22px,light-dark(rgba(0,0,0,.025),rgba(255,255,255,.03)) 22px 24px)}
+.cover h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(54px,9vw,112px);line-height:.95;letter-spacing:.01em;margin:0}
+.cover .sub{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(20px,2.4vw,30px);border-top:1.5px solid var(--ink);display:inline-block;padding-top:8px;margin-top:10px}
+.cover .who{margin-top:22px;font-size:15px;color:var(--soft)}
+.readout{display:grid;gap:12px;position:relative}
+.ui{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.06)}
+.ui h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpis b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.kpis span{font-size:13px;color:var(--soft);line-height:1.3;display:block}
+.kpis .up{color:var(--red)}
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brands span{font-size:13px;font-weight:600;background:var(--bd);border-radius:8px;padding:5px 10px}
+/* who */
+.who-h{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:clamp(48px,7vw,84px);line-height:1;margin:0;font-weight:400}
+.hr{height:1.5px;background:var(--ink);max-width:470px;margin:18px 0 22px}
+.hey{font-family:"Libre Caslon Text",Georgia,serif;font-size:17px;margin:0}
+.hey b{font-size:26px;font-weight:400}
+.tagline{font-weight:600;margin:2px 0 18px;font-size:17px}
+.who p{max-width:58em;margin:0 0 14px;font-size:16.5px}
+/* experience */
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.panel h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(30px,3.4vw,40px);font-weight:700;margin:0 0 18px;line-height:1.1}
+.panel h3 i{font-style:normal;color:var(--red)}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--rule)}
+.job{position:relative;padding-bottom:22px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--card)}
+.job .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.job b{font-size:17px}
+.job .dur{font-size:13px;color:var(--soft);border-left:1.5px solid var(--rule);padding-left:10px;white-space:nowrap}
+.job .co{display:block;color:var(--red);font-size:13.5px;font-weight:600}
+.job p{margin:6px 0 0;font-size:14.5px;line-height:1.55}
+.edu{display:grid;gap:16px}
+.edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:14px}
+.edu div:last-child{border-bottom:0;padding-bottom:0}
+.edu b{color:var(--red);display:block;font-size:15px}
+.edu span{font-size:14.5px}
+.edu em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
+.side{display:grid;gap:22px}
+/* skills */
+.sk-h{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(40px,5vw,58px);margin:0 0 14px;line-height:1;font-weight:400}
+.sk-h i{font-style:normal;color:var(--red)}
+.stackgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.grp{background:var(--card);border-radius:16px;padding:16px}
+.grp h5{margin:0 0 12px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.grp h5::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--red);opacity:.9}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{width:64px;text-align:center;font-size:10.5px;line-height:1.2;color:var(--soft)}
+.tile i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 5px;border-radius:11px;background:var(--bd);font-style:normal;font-weight:800;font-size:14px;color:var(--ink)}
+.certs{display:grid;gap:12px}
+.cert{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.cert i{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--bd);font-style:normal;font-weight:800;font-size:14px;flex:none}
+.cert b{display:block;font-size:15px}
+.cert span{font-size:12.5px;color:var(--soft)}
+/* service */
+.svc h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(36px,5.4vw,64px);line-height:1;margin:0;text-transform:uppercase}
+.svc .kick{font-family:"Libre Caslon Text",Georgia,serif;text-transform:uppercase;color:var(--red);font-size:clamp(17px,2vw,24px);line-height:1.35;margin:10px 0 18px;letter-spacing:.01em}
+.svc p{max-width:52em;font-size:16.5px;margin:0 0 14px}
+.svc .lbl{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;margin:22px 0 12px}
+.svc .pills .pill{min-width:150px}
+.center{text-align:center}
+.center p{margin-inline:auto}
+/* case blocks */
+.cases{display:grid;gap:22px}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.cs .vis{background:var(--blk);border-radius:28px;padding:clamp(18px,3vw,32px);display:grid;gap:12px}
+.cs.flip .vis{order:2}
+.cs h3{font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px}
+.cs .co{font-size:13.5px;color:var(--red);font-weight:600;margin-bottom:14px}
+.cs .lines{font-size:clamp(19px,2vw,24px);line-height:1.4;margin:0 0 14px}
+.cs p{margin:0 0 10px;font-size:15px;color:var(--soft)}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px}
+.r i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.r i.amb{background:#d99a2b}
+.r i.ok{background:#3f8f5f}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar span{display:block;height:100%;background:var(--red);border-radius:6px}
+/* lens */
+.lens-h{font-weight:800;color:var(--red);font-size:clamp(22px,2.6vw,30px);margin:0 0 14px;line-height:1.2}
+.lens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.lcard{background:var(--card);border-radius:14px;padding:18px 20px}
+.lcard .q{font-size:13px;color:var(--soft);margin-bottom:4px}
+.lcard .q b{color:var(--ink);font-size:15.5px;display:block}
+.lcard .a{font-weight:700;font-size:16px;line-height:1.4;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.lcard .a small{display:block;font-weight:400;font-size:13.5px;color:var(--soft);margin-top:4px}
+.big-note{font-weight:800;font-size:clamp(20px,2.4vw,28px);line-height:1.3;background:var(--card);border-radius:14px;padding:22px 24px;display:flex;align-items:center}
+.closer{color:var(--red);font-weight:700;font-size:clamp(16px,1.6vw,19px);line-height:1.45;margin:22px 0 0;max-width:60em}
+/* workflow */
+.wf-h{font-weight:800;color:var(--red);font-size:clamp(26px,3vw,34px);margin:0 0 22px}
+.phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;margin-bottom:22px}
+.phase:last-child{margin-bottom:0}
+.circ{width:120px;height:120px;border-radius:50%;background:#1a1a1a;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.phase b{display:block;font-size:18px}
+.phase p{margin:2px 0 4px;font-size:15px}
+.phase small{font-weight:600;font-size:13.5px;color:var(--soft)}
+/* tools row */
+.toolrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:26px}
+.toolrow div{background:var(--card);border-radius:12px;padding:12px 6px;text-align:center;font-size:12px;font-weight:600;line-height:1.25}
+.toolrow i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:10px;background:var(--bd);font-style:normal;font-weight:800;font-size:14px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-left:0}
+.talk{background:var(--blk);border-radius:0 24px 24px 0;padding:clamp(24px,3.5vw,40px);font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(28px,3.2vw,38px);line-height:1.2}
+.fields{display:grid;gap:18px;padding-right:clamp(0px,2vw,20px)}
+.fields div{border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.fields small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--soft)}
+.fields a,.fields span{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(18px,2vw,22px);text-decoration:none;overflow-wrap:anywhere}
+.fields a:hover{color:var(--red)}
+.foot{max-width:1180px;margin:0 auto;color:var(--soft);font-size:13px;padding:2px 0 8px}
+@media(max-width:900px){.cover,.two,.cs,.lens,.contact{grid-template-columns:minmax(0,1fr)}.cs.flip .vis{order:0}.cover{min-height:0}.contact{padding-left:clamp(24px,4.5vw,60px)}.talk{border-radius:20px}}
+@media(max-width:600px){.stackgrid{grid-template-columns:minmax(0,1fr)}.phase{grid-template-columns:76px minmax(0,1fr);gap:16px}.circ{width:76px;height:76px;font-size:14px}.spark{width:42px;height:42px}.svc .pills .pill{min-width:0;flex:1 1 40%}}
+</style>
+
+<svg width="0" height="0" style="position:absolute"><defs><g id="sp"><path d="M32 4 C34 22 42 30 60 32 C42 34 34 42 32 60 C30 42 22 34 4 32 C22 30 30 22 32 4Z"/></g></defs></svg>
+
+<main class="stack">
+
+  <section class="bd cover" aria-label="Cover">
+    <svg class="spark" style="left:18px;top:14px" viewBox="0 0 64 64"><use href="#sp"/></svg>
+    <svg class="spark" style="right:22px;top:18px;width:44px;height:44px" viewBox="0 0 64 64"><use href="#sp"/></svg>
+    <div>
+      <h1>PORTFOLIO</h1>
+      <div class="sub">Growth &amp; Performance Marketing</div>
+      <div class="who">Pulkit Sharma · Gurugram, India</div>
+    </div>
+    <div class="readout">
+      <div class="ui">
+        <h4>Five years in numbers</h4>
+        <div class="kpis">
+          <div><b class="up">+20%</b><span>YoY paid e‑commerce sales, Usha</span></div>
+          <div><b>~35%</b><span>Better ad efficiency, Usha</span></div>
+          <div><b>5–10%</b><span>Less discount, conversion holding, BIBA</span></div>
+          <div><b class="up">+250%</b><span>Biddable revenue growth, Affle</span></div>
+        </div>
+      </div>
+      <div class="ui">
+        <h4>Brands I've worked on</h4>
+        <div class="brands"><span>Usha</span><span>BIBA</span><span>Rangriti</span><span>Fibe</span><span>Coinswitch</span><span>Games24x7</span><span>Zupee</span><span>Cera</span><span>Shoppers Stop</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd who" aria-label="Who I am">
+    <h2 class="who-h">Who <span class="red">i am</span></h2>
+    <div class="hr"></div>
+    <p class="hey">Hey, I'm <b>Pulkit Sharma</b></p>
+    <p class="tagline">I don't just run ads. I run the numbers behind them.</p>
+    <p>I'm a growth and performance marketer with a little over five years across D2C, e‑commerce and fintech. Right now I lead digital marketing at Usha International across Amazon, Flipkart, Zepto, programmatic and search. Before that I ran acquisition and revenue for BIBA's online business, and spent three years at Affle on app growth for fintech and gaming brands.</p>
+    <p>I don't see marketing in isolation. ROAS is only good news if total sales and margin moved too. So the work I'm proudest of usually sits between teams: the discount we didn't need to give, the bestseller we were advertising after it went out of stock, the sale day where spend went up without margin falling apart.</p>
+    <p>My rule is simple: for every rupee I put into the market, I want at least five back. If a campaign can't get there, it has to earn its place some other way, or the money goes somewhere that can.</p>
+  </section>
+
+  <section class="bd" aria-label="Experience and education">
+    <div class="two">
+      <div class="panel">
+        <h3>Experience<i>.</i></h3>
+        <div class="tl">
+          <div class="job"><div class="top"><b>Senior Manager, Digital Marketing</b><span class="dur">May 2026 – now</span></div><span class="co">Usha International</span><p>Digital strategy on ₹2 Cr+ monthly budgets across biddable, programmatic, SEO, GEO, e‑commerce and quick commerce, with three agencies. Owns Amazon, Flipkart and Zepto growth and marquee sale events.</p></div>
+          <div class="job"><div class="top"><b>Manager, Digital Marketing</b><span class="dur">Apr 2025 – Apr 2026</span></div><span class="co">BIBA Fashion</span><p>Acquisition and revenue for BIBA D2C (India and international) and Rangriti across Meta, Google, affiliates, SEO and CRM. ₹3 Cr+ monthly budgets and a team of four.</p></div>
+          <div class="job"><div class="top"><b>Manager, Client &amp; Platform Ops</b><span class="dur">Jun 2022 – Apr 2025</span></div><span class="co">Affle India</span><p>App-first acquisition for fintech, gaming and e‑commerce clients on ₹15 Cr monthly budgets, team of three. Founding team of IRIS, an AI platform for Meta Ads.</p></div>
+          <div class="job"><div class="top"><b>Business Analyst</b><span class="dur">Apr 2021 – Feb 2022</span></div><span class="co">Merkle Sokrati</span><p>Budget allocation and insights for Indiabulls, Prasuma, Shoppers Stop and Baazi Games.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <h3>Education<i>.</i></h3>
+          <div class="edu">
+            <div><span><b>IIM Kozhikode</b>Master of Business Administration</span><em>2024 – 26</em></div>
+            <div><span><b>UPES Dehradun</b>Bachelor of Technology</span><em>2017 – 21</em></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Certificate<i>.</i></h3>
+          <div class="certs">
+            <div class="cert"><i>M</i><div><b>Meta Media Buying Professional</b><span>Certification</span></div></div>
+            <div class="cert"><i>G</i><div><b>Google Ads Apps</b><span>Certification</span></div></div>
+            <div class="cert"><i>A</i><div><b>Apple Search Ads</b><span>Certification</span></div></div>
+            <div class="cert"><i>X</i><div><b>Twitter Flight School</b><span>Video badge</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd" aria-label="Skills and stack">
+    <svg class="spark" style="right:26px;top:22px;width:48px;height:48px" viewBox="0 0 64 64"><use href="#sp"/></svg>
+    <h2 class="sk-h">skills<i>.</i></h2>
+    <div class="pills" style="margin-bottom:30px">
+      <span class="pill">Performance Marketing</span><span class="pill">Growth Marketing</span><span class="pill">E‑commerce &amp; Quick Commerce</span><span class="pill">Marketplace Sponsored Ads</span><span class="pill">Media Planning</span><span class="pill">Budget Planning &amp; Scaling</span><span class="pill">ROI Optimisation</span><span class="pill">P&amp;L Management</span><span class="pill">Full‑Funnel Marketing</span><span class="pill">App Acquisition</span><span class="pill">Audience Strategy &amp; Segmentation</span><span class="pill">Attribution &amp; Incrementality</span><span class="pill">MMP Integration</span><span class="pill">A/B Testing &amp; Experimentation</span><span class="pill">Cohort Analysis</span><span class="pill">Data Analysis</span><span class="pill">Retention &amp; CRM</span><span class="pill">WhatsApp, SMS &amp; Email</span><span class="pill">SEO &amp; GEO</span><span class="pill">Website Optimisation</span><span class="pill">Affiliate Marketing</span><span class="pill">Influencer Marketing</span><span class="pill">Pricing &amp; Merchandising</span><span class="pill">Sale Event Planning</span><span class="pill">AI Automation</span><span class="pill">Stakeholder Management</span><span class="pill">Team &amp; Agency Leadership</span><span class="pill">Vendor Management</span>
+    </div>
+    <h2 class="sk-h">stack<i>.</i></h2>
+    <div class="stackgrid">
+      <div class="grp"><h5>Performance media</h5><div class="tiles"><div class="tile"><i>M</i>Meta Ads</div><div class="tile"><i>G</i>Google Ads</div><div class="tile"><i>T</i>TikTok Ads</div><div class="tile"><i>S</i>Snapchat Ads</div><div class="tile"><i>A</i>Apple Search Ads</div></div></div>
+      <div class="grp"><h5>Marketplaces</h5><div class="tiles"><div class="tile"><i>A</i>Amazon Ads</div><div class="tile"><i>F</i>Flipkart Ads</div><div class="tile"><i>Z</i>Zepto Ads</div><div class="tile"><i>V</i>Vendor Central</div></div></div>
+      <div class="grp"><h5>Measurement</h5><div class="tiles"><div class="tile"><i>AF</i>AppsFlyer</div><div class="tile"><i>Ad</i>Adjust</div><div class="tile"><i>Br</i>Branch</div><div class="tile"><i>G4</i>GA4</div><div class="tile"><i>LS</i>Looker Studio</div></div></div>
+      <div class="grp"><h5>AI &amp; automation</h5><div class="tiles"><div class="tile"><i>C</i>Claude</div><div class="tile"><i>GP</i>ChatGPT</div><div class="tile"><i>AS</i>Apps Script</div><div class="tile"><i>SF</i>Salesforce MC</div><div class="tile"><i>Sh</i>Shopify</div></div></div>
+    </div>
+  </section>
+
+  <section class="bd svc" aria-label="Performance marketing">
+    <h2>Performance marketing.</h2>
+    <div class="kick">Every ₹1 in should bring at least ₹5 back</div>
+    <p>Most accounts don't have a bidding problem, they have a business problem the ads are hiding. A product with great ROAS and four days of stock. A sale that converts at 30% off and would have converted at 25%. Installs that never turn into customers. I'd rather find those first, then decide where the money goes.</p>
+    <p>Across Meta, Google and app channels I've worked from ₹2 Cr to ₹15 Cr a month, agency side and in-house, and the habit that's served me best is simple: test in a fixed structure, kill quickly, scale what's proven. Spend is a business decision, not a media one.</p>
+    <div class="lbl">Platform.</div>
+    <div class="pills"><span class="pill">Meta</span><span class="pill">Google</span><span class="pill">TikTok</span><span class="pill">Snapchat</span><span class="pill">Apple Search Ads</span><span class="pill">Affiliates</span></div>
+  </section>
+
+  <section class="bd" aria-label="Case studies">
+    <div class="cases">
+      <div class="cs">
+        <div class="vis">
+          <div class="ui"><h4>Usha · Marketplaces · 2026</h4><div class="kpis"><div><b class="up">+20%</b><span>Paid e‑commerce sales, YoY</span></div><div><b>~35%</b><span>Better ad efficiency</span></div></div></div>
+          <div class="ui"><h4>Sale events vs business as usual</h4><div class="rows"><div><div class="r"><i></i><span>Prime Day · Great Indian Festival · Big Billion Days</span></div><div class="bar"><span style="width:73%"></span></div></div></div><span style="font-size:13px;color:var(--soft);display:block;margin-top:8px">70–75% revenue uplift over BAU</span></div>
+          <div class="ui"><h4>Listings refreshed so far</h4><div class="kpis"><div><b>200</b><span>Products on Amazon and Flipkart</span></div></div></div>
+        </div>
+        <div>
+          <h3>Marketplace growth at Usha</h3>
+          <div class="co">Usha International · Senior Manager, Digital Marketing</div>
+          <div class="lines">Plan by category.<br>Push hard on sale days.<br>Fix the pages we pay to send people to.</div>
+          <p>Amazon, Flipkart and Zepto across cooking, fans, lighting, water heaters and sewing machines, with three agencies. The monthly plan follows what each category needs to sell, not a flat split by channel.</p>
+          <p>Better listings lift paid and organic conversion together, which no bid change can do.</p>
+        </div>
+      </div>
+
+      <div class="cs flip">
+        <div class="vis">
+          <div class="ui"><h4>Stock alert digest · what it flags</h4><div class="rows">
+            <div class="r"><i></i><span><b>Bestsellers running out</b> · under 7 days of cover</span></div>
+            <div class="r"><i class="amb"></i><span><b>Running low</b> · 7 to 15 days of cover</span></div>
+            <div class="r"><i></i><span><b>Ad spend on low or no stock</b></span></div>
+            <div class="r"><i class="amb"></i><span><b>Paid push, weak sellout</b></span></div>
+            <div class="r"><i class="ok"></i><span><b>Halo products</b> · organic lifts when spend goes up</span></div>
+            <div class="r"><i class="ok"></i><span><b>Organic winners</b> · no ad support yet</span></div>
+          </div></div>
+          <div class="ui"><h4>Early read</h4><div class="kpis"><div><b class="up">~30%</b><span>ROAS lift, first two days of acting on alerts</span></div><div><b>~20%</b><span>ROAS lift for the month · ₹0 tool cost</span></div></div></div>
+        </div>
+        <div>
+          <h3>Stock alert &amp; AI assistant</h3>
+          <div class="co">Usha International · Built December 2026</div>
+          <div class="lines">Ads in one file.<br>Stock in another.<br>Now one sheet that warns us.</div>
+          <p>A zero-cost Google Sheets and Apps Script setup. It joins the Amazon ad report by ASIN, Flipkart reports from four ad accounts by FSN, and the twice-weekly sellout and stock file, works out days of cover, and emails a colour-coded digest.</p>
+          <p>A dashboard tab and sidebar assistant answer things like "out of stock bestsellers" or "air fryer" on one card. Gemini is wired in for plain-English questions, pending IT sign-off.</p>
+        </div>
+      </div>
+
+      <div class="cs">
+        <div class="vis">
+          <div class="ui"><h4>BIBA D2C · Pricing tests</h4><div class="kpis"><div><b class="up">5–10%</b><span>Discount reduced</span></div><div><b>Holding</b><span>Conversion and revenue</span></div></div></div>
+          <div class="ui"><h4>Sale events</h4><div class="kpis"><div><b>70–75%</b><span>Incremental orders on EOSS and clearance</span></div><div><b>₹3 Cr+</b><span>Monthly media budget owned</span></div></div></div>
+        </div>
+        <div>
+          <h3>Margin over discount at BIBA</h3>
+          <div class="co">BIBA Fashion · Manager, Digital Marketing</div>
+          <div class="lines">Find where conversion breaks.<br>Stop discounting before it.<br>Keep the margin.</div>
+          <p>Fashion D2C runs on discounts, and once a level becomes normal nobody wants to lower it. With merchandising and the website team I ran price elasticity tests and found we had room.</p>
+          <p>It's the result I'm proudest of from BIBA, because it wasn't an ad metric at all.</p>
+        </div>
+      </div>
+
+      <div class="cs flip">
+        <div class="vis">
+          <div class="ui"><h4>Meta Ads · connected to ChatGPT via MCP</h4><div class="kpis"><div><b class="up">+80%</b><span>Incremental ROAS on the channel</span></div><div><b>~3 mo</b><span>From setup to result</span></div></div></div>
+          <div class="ui"><h4>What changed day to day</h4><div class="rows"><div class="r"><i class="ok"></i><span>Weak ad sets paused the same day</span></div><div class="r"><i class="ok"></i><span>Budget moved while winners were still winning</span></div><div class="r"><i class="ok"></i><span>Less time pulling reports, more time deciding</span></div></div></div>
+        </div>
+        <div>
+          <h3>AI inside the ad account</h3>
+          <div class="co">BIBA Fashion · Meta Ads</div>
+          <div class="lines">Ask the account a question.<br>Get an answer today.<br>Act on it today.</div>
+          <p>Most of my week on Meta went into pulling reports and spotting what had changed. Connecting the account to ChatGPT through MCP cut the loop from data to decision to the same day.</p>
+        </div>
+      </div>
+
+      <div class="cs">
+        <div class="vis">
+          <div class="ui"><h4>Affle · App acquisition</h4><div class="kpis"><div><b>₹15 Cr</b><span>Monthly budgets managed</span></div><div><b class="up">+250%</b><span>Biddable revenue</span></div><div><b class="up">+45%</b><span>Client conversion rates</span></div><div><b>7</b><span>Ad platforms run</span></div></div></div>
+          <div class="ui"><h4>Clients</h4><div class="brands"><span>Fibe</span><span>Coinswitch</span><span>Games24x7</span><span>Zupee</span><span>Amazon</span><span>Lino Perros</span></div></div>
+        </div>
+        <div>
+          <h3>App growth at Affle</h3>
+          <div class="co">Affle India · 2022 to 2025</div>
+          <div class="lines">Test in a fixed structure.<br>Turn winners into playbooks.<br>Reuse them across accounts.</div>
+          <p>App-first acquisition for fintech, real-money gaming and e‑commerce across Meta, Google, TikTok, Snapchat, Apple Search Ads, Bigo and Kwai, leading a team of three.</p>
+          <p>I was also on the founding team of IRIS, Affle's AI platform for Meta Ads. It taught me where automation helps and where it confidently does the wrong thing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd" aria-label="Marketing as business">
+    <p style="font-size:clamp(17px,1.8vw,20px);font-weight:500;max-width:60em;margin:0 0 26px">A dashboard shows you layers: ROAS, CTR, CPC, conversion rate. The business sees one thing: did sales, margin and customers move? Every report I read, I try to ask the next question.</p>
+    <h3 class="lens-h">What the dashboard says, and what I ask</h3>
+    <div class="lens">
+      <div class="lcard"><div class="q"><b>"ROAS is up."</b></div><div class="a">Did total sales go up, or did we pay for orders we'd have got anyway?<small>Paid share and organic movement, not just attributed revenue.</small></div></div>
+      <div class="lcard"><div class="q"><b>"Conversion is holding at 30% off."</b></div><div class="a">Would it hold at 25%? What's the margin on each extra order?<small>How BIBA cut discounts 5–10%.</small></div></div>
+      <div class="lcard"><div class="q"><b>"This product has great ROAS, scale it."</b></div><div class="a">How many days of stock does it have left?<small>Why I built the stock alert at Usha.</small></div></div>
+      <div class="lcard"><div class="q"><b>"Sale day delivered record revenue."</b></div><div class="a">What did each incremental order cost, and what happened the week after?<small>Uplift only counts if it isn't borrowed.</small></div></div>
+      <div class="lcard"><div class="q"><b>"Leads are cheap this month."</b></div><div class="a">How many became paying or active customers?<small>From years of fintech and gaming app growth.</small></div></div>
+      <div class="big-note">Marketing numbers are business numbers. That's the whole approach.</div>
+    </div>
+    <p class="closer">This isn't a channel problem, it's a business problem. Every campaign that wastes money does it for the same reason: someone looked at the ad metric and stopped there.</p>
+  </section>
+
+  <section class="bd" aria-label="Workflow">
+    <h3 class="wf-h">HOW I RUN A MONTH</h3>
+    <div class="phase"><div class="circ">PHASE 1</div><div><b>Start from the business target</b><p>Sales, margin and stock by category, before a single rupee is planned.</p><small>Category goals · Margin guardrails · Stock check</small></div></div>
+    <div class="phase"><div class="circ">PHASE 2</div><div><b>Build the plan and split the budget</b><p>Spend follows what each category needs to sell, across marketplaces, search and social.</p><small>Category media plan · Event calendar · Agency briefs</small></div></div>
+    <div class="phase"><div class="circ">PHASE 3</div><div><b>Get the pages and tracking ready</b><p>Listings, A+ content and tracking checked first, so paid traffic lands somewhere that converts.</p><small>Listing quality · Tracking checks · Test plan</small></div></div>
+    <div class="phase"><div class="circ">PHASE 4</div><div><b>Launch, test and watch the alerts</b><p>Run in a fixed structure, watch spend against stock and sellout, act on what the alerts flag.</p><small>Structured tests · Stock alert · Daily checks</small></div></div>
+    <div class="phase"><div class="circ">PHASE 5</div><div><b>Kill, scale and report plainly</b><p>Cut what isn't working, scale what is, and report wins and misses to leadership on one page.</p><small>Weekly readout · Scale winners · CXO reporting</small></div></div>
+    <div class="toolrow">
+      <div><i>M</i>Meta Ads</div><div><i>G</i>Google Ads</div><div><i>A</i>Amazon Ads</div><div><i>F</i>Flipkart Ads</div><div><i>Z</i>Zepto Ads</div><div><i>AF</i>AppsFlyer</div><div><i>G4</i>GA4</div><div><i>AS</i>Apps Script</div><div><i>C</i>Claude</div><div><i>GP</i>ChatGPT</div>
+    </div>
+  </section>
+
+  <section class="bd contact" id="contact" aria-label="Contact">
+    <div class="talk">Got a role or project in mind? Let's talk.</div>
+    <div class="fields">
+      <div><small>EMAIL</small><a href="mailto:pulkitsh.sharma@gmail.com">pulkitsh.sharma@gmail.com</a></div>
+      <div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/pulkit-sharma-b36411172/">Pulkit Sharma</a></div>
+      <div><small>BASED IN</small><span>Gurugram, India · open to remote</span></div>
+    </div>
+  </section>
+
+  <p class="foot">Pulkit Sharma · 2026</p>
+</main>
